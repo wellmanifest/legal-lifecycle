@@ -7,7 +7,7 @@ import copy
 from collections.abc import Callable
 from typing import Any
 
-SCHEMA_URI = "https://wellmanifest.dev/schemas/legal-lifecycle/v1"
+SCHEMA_URI = "https://wellmanifest.com/schemas/legal-lifecycle/v1"
 
 
 def pack_example() -> dict[str, Any]:
