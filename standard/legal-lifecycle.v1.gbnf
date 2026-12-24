@@ -3,7 +3,7 @@
 # legal prose, personal names, addresses, emails, payment data, credentials,
 # court filings or an inline authority decision.
 root ::= request
-request ::= "{\"$schema\":\"https://wellmanifest.dev/schemas/legal-lifecycle/v1\",\"schema\":\"wellmanifest.legal-lifecycle-request/v1\",\"requestId\":" identifier ",\"operation\":" operation ",\"accountRef\":" account-ref ",\"productRef\":" product-ref ",\"packRef\":" pack-ref ",\"jurisdictionRef\":" jurisdiction-ref ",\"intentRef\":" intent-ref ",\"grantRef\":" grant-ref ",\"planHash\":" sha256 "}"
+request ::= "{\"$schema\":\"https://wellmanifest.com/schemas/legal-lifecycle/v1\",\"schema\":\"wellmanifest.legal-lifecycle-request/v1\",\"requestId\":" identifier ",\"operation\":" operation ",\"accountRef\":" account-ref ",\"productRef\":" product-ref ",\"packRef\":" pack-ref ",\"jurisdictionRef\":" jurisdiction-ref ",\"intentRef\":" intent-ref ",\"grantRef\":" grant-ref ",\"planHash\":" sha256 "}"
 operation ::= "\"inspect\"" | "\"bind_jurisdiction\"" | "\"accept_policy\"" | "\"grant_license\"" | "\"withdraw\"" | "\"check_availability\""
 identifier ::= "\"" lower id-tail "\""
 account-ref ::= "\"account://" authority "/" identifier-body "\""

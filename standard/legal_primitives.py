@@ -30,12 +30,12 @@ from legal_io import (  # noqa: E402
     strict_loads,
 )
 
-SCHEMA_URI = "https://wellmanifest.dev/schemas/legal-lifecycle/v1"
+SCHEMA_URI = "https://wellmanifest.com/schemas/legal-lifecycle/v1"
 SCHEMA_PATH = ROOT / "legal-lifecycle.schema.json"
 GRAMMAR_PATH = ROOT / "legal-lifecycle.v1.gbnf"
 LIFECYCLE_PATH = ROOT / "legal-lifecycle.lifecycle"
-SCHEMA_DIGEST = "e735dd3919139f48aac85a6dfa08e8182627b0be8e315804a6c1408bbc08644e"
-GRAMMAR_DIGEST = "8b82c57b02e5754588a97f44699661dad3287ddd8b41df22dfa42122858e27ab"
+SCHEMA_DIGEST = "7a4461fde7fb67fbfba4baff4768ce6bec94ef19c6fa4890a6ef542b347f5c6f"
+GRAMMAR_DIGEST = "5dfac5f82818aea905ffc4d4acdc232f7412c20fddc2f2b48a5edefb2cc3202e"
 LIFECYCLE_SOURCE_REVISION = "12bdc4c899bd6119cc30fca51d00a62b8582fa79"
 LIFECYCLE_VALIDATOR_DIGESTS = {
     "lifecycle.py": "c0fdaad649f9740a894e785686a3d78f0d9a18e914ba7d5d5c673498326b8f71",
