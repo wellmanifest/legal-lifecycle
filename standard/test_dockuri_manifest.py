@@ -95,7 +95,33 @@ class LegalLifecycleDockuriManifestTests(unittest.TestCase):
         import legal_fixtures
 
         contracts = conformance.Contracts()
-        self.assertTrue(resolved["legal_lifecycle_run_all"]()["ok"])
+        run_all_out = resolved["legal_lifecycle_run_all"]()
+        self.assertTrue(run_all_out["ok"])
+        run_all_op = next(
+            op for op in manifest["operations"] if op["id"] == "legal_lifecycle_run_all"
+        )
+        run_all_schema = run_all_op["outputSchema"]
+        self.assertEqual(run_all_schema["type"], "object")
+        self.assertIs(run_all_schema["additionalProperties"], False)
+        for op in manifest["operations"]:
+            out_schema = op["outputSchema"]
+            if out_schema.get("type") == "object":
+                self.assertIs(out_schema.get("additionalProperties"), False, op["id"])
+        roundtrip = json.loads(json.dumps(run_all_out))
+        try:
+            from jsonschema import Draft202012Validator
+
+            self.assertEqual(list(Draft202012Validator(run_all_schema).iter_errors(roundtrip)), [])
+            self.assertTrue(
+                list(
+                    Draft202012Validator(run_all_schema).iter_errors(
+                        {**roundtrip, "extra_key": True}
+                    )
+                )
+            )
+        except ImportError:
+            self.assertEqual(set(roundtrip), set(run_all_schema["properties"]))
+            self.assertTrue(set(roundtrip) - set(run_all_schema["required"]) == set())
         self.assertIsNone(resolved["validate_document"](legal_fixtures.pack_example()))
         self.assertIsNone(resolved["validate_pack"](contracts, legal_fixtures.pack_example()))
         self.assertIsNone(
