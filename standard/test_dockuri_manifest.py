@@ -52,8 +52,19 @@ class LegalLifecycleDockuriManifestTests(unittest.TestCase):
 
         ops = manifest["operations"]
         self.assertEqual(len(ops), 6)
-        self.assertEqual(len({op["id"] for op in ops}), 6)
+        op_ids = {op["id"] for op in ops}
+        self.assertEqual(len(op_ids), 6)
         self.assertEqual(len({op["uri"] for op in ops}), 6)
+        self.assertTrue(
+            {
+                "legal_lifecycle_run_all",
+                "legal_lifecycle_validate_request",
+                "legal_lifecycle_validate_receipt",
+            }.issubset(op_ids)
+        )
+        self.assertTrue(
+            {"run_all", "validate_request", "validate_receipt"}.isdisjoint(op_ids)
+        )
 
         for op in ops:
             self.assertTrue(op["uri"].startswith("proc://wellmanifest-legal-lifecycle/"))
@@ -84,14 +95,22 @@ class LegalLifecycleDockuriManifestTests(unittest.TestCase):
         import legal_fixtures
 
         contracts = conformance.Contracts()
-        self.assertTrue(resolved["run_all"]()["ok"])
+        self.assertTrue(resolved["legal_lifecycle_run_all"]()["ok"])
         self.assertIsNone(resolved["validate_document"](legal_fixtures.pack_example()))
         self.assertIsNone(resolved["validate_pack"](contracts, legal_fixtures.pack_example()))
-        self.assertIsNone(resolved["validate_request"](contracts, legal_fixtures.request_example()))
+        self.assertIsNone(
+            resolved["legal_lifecycle_validate_request"](
+                contracts, legal_fixtures.request_example()
+            )
+        )
         self.assertIsNone(
             resolved["validate_obligation"](contracts, legal_fixtures.obligation_example())
         )
-        self.assertIsNone(resolved["validate_receipt"](contracts, legal_fixtures.receipt_example()))
+        self.assertIsNone(
+            resolved["legal_lifecycle_validate_receipt"](
+                contracts, legal_fixtures.receipt_example()
+            )
+        )
 
 
 if __name__ == "__main__":

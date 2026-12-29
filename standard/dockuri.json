@@ -6,8 +6,8 @@
   "grants_execution_authority": false,
   "operations": [
     {
-      "id": "run_all",
-      "name": "run_all",
+      "id": "legal_lifecycle_run_all",
+      "name": "legal_lifecycle_run_all",
       "uri": "proc://wellmanifest-legal-lifecycle/conformance/run-all/v1",
       "desc": "Run all read-only legal lifecycle conformance and adversarial checks.",
       "effects": ["read"],
@@ -65,8 +65,8 @@
       }
     },
     {
-      "id": "validate_request",
-      "name": "validate_request",
+      "id": "legal_lifecycle_validate_request",
+      "name": "legal_lifecycle_validate_request",
       "uri": "proc://wellmanifest-legal-lifecycle/validate/request/v1",
       "desc": "Validate a legal lifecycle request object fail-closed.",
       "effects": ["pure"],
@@ -107,8 +107,8 @@
       }
     },
     {
-      "id": "validate_receipt",
-      "name": "validate_receipt",
+      "id": "legal_lifecycle_validate_receipt",
+      "name": "legal_lifecycle_validate_receipt",
       "uri": "proc://wellmanifest-legal-lifecycle/validate/receipt/v1",
       "desc": "Validate a legal lifecycle receipt object fail-closed.",
       "effects": ["pure"],
