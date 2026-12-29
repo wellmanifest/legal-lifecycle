@@ -1,0 +1,32 @@
+{
+  "schema": "wellmanifest.urg/criterion-evidence-record/v1alpha1",
+  "task_ref": "wellmanifest/legal-lifecycle/old-schema-compatibility-01",
+  "repository": "wellmanifest/legal-lifecycle",
+  "pr_number": 15,
+  "pr_url": "https://github.com/wellmanifest/legal-lifecycle/pull/15",
+  "head_sha": "6f4a5104f6c7a9fc6f1135e46dd44f1ea0fc9784",
+  "merge_commit": "133fda7dd26cc900484df27eabaa2f477bcff444",
+  "review_id": "PRR_kwDOT3UBnc8AAAABgyqGbQ",
+  "merged_by": "tom-sapletta-com",
+  "fixture_files": {
+    "standard/legal-lifecycle.schema.json": "b42fdb1571f159806e5de3ecda6a442e515ec1f06837c6094230d1874e71fa13",
+    "standard/legal-lifecycle.v1.gbnf": "5dfac5f82818aea905ffc4d4acdc232f7412c20fddc2f2b48a5edefb2cc3202e",
+    "standard/legal_fixtures.py": "35de67a925d1b03fb51357bc53f083c32bc7802e246b7a80b15ed97bd30e1fba",
+    "standard/legal_primitives.py": "bb83178b0866fb3607c4c75c6a10a858e4a01cd1fae48fb2b97c86444b5a6d38"
+  },
+  "evidence_records": [
+    {
+      "criterion_id": "wellmanifest/legal-lifecycle/old-schema-compatibility-01#primary:489f54fcdccc4e03",
+      "criterion_version": 1,
+      "criterion_sha256": "489f54fcdccc4e03d20ea7d2d70ad6f532de767d374f6329b13d06cd0e5e37c2",
+      "inventory": "development/walidacja/r618/criterion-inventory.json",
+      "source": "github.com/wellmanifest/legal-lifecycle/pull/15@133fda7dd26cc900484df27eabaa2f477bcff444",
+      "observed_at": "2026-12-24T11:34:14Z",
+      "actor": "tom-sapletta-com",
+      "verifier_actor": "app/ifuri-validator-agent",
+      "authority": false,
+      "acceptance_granted": false,
+      "production_gate": "HOLD"
+    }
+  ]
+}
