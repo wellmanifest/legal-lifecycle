@@ -10,9 +10,14 @@
       "name": "legal_lifecycle_run_all",
       "uri": "proc://wellmanifest-legal-lifecycle/conformance/run-all/v1",
       "desc": "Run all read-only legal lifecycle conformance and adversarial checks.",
-      "effects": ["read"],
+      "effects": [
+        "read"
+      ],
       "runtimeRef": "standard/conformance.py:run_all",
-      "tags": ["legal-lifecycle", "conformance"],
+      "tags": [
+        "legal-lifecycle",
+        "conformance"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -20,7 +25,48 @@
         "properties": {}
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "ok",
+          "schemaDigest",
+          "grammarDigest",
+          "lifecycleSourceRevision",
+          "positiveVariants",
+          "adversarialRejected"
+        ],
+        "properties": {
+          "schema": {
+            "const": "wellmanifest.legal-lifecycle-conformance/v1"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "schemaDigest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "grammarDigest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "lifecycleSourceRevision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "positiveVariants": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "adversarialRejected": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
       }
     },
     {
@@ -28,15 +74,24 @@
       "name": "validate_document",
       "uri": "proc://wellmanifest-legal-lifecycle/validate/document/v1",
       "desc": "Dispatch and validate any legal lifecycle document fail-closed.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "standard/conformance.py:validate_document",
-      "tags": ["legal-lifecycle", "document"],
+      "tags": [
+        "legal-lifecycle",
+        "document"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["value"],
+        "required": [
+          "value"
+        ],
         "properties": {
-          "value": {"type": "object"}
+          "value": {
+            "type": "object"
+          }
         }
       },
       "outputSchema": {
@@ -48,16 +103,28 @@
       "name": "validate_pack",
       "uri": "proc://wellmanifest-legal-lifecycle/validate/pack/v1",
       "desc": "Validate a legal jurisdiction pack object fail-closed.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "standard/conformance.py:validate_pack",
-      "tags": ["legal-lifecycle", "pack"],
+      "tags": [
+        "legal-lifecycle",
+        "pack"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["c", "value"],
+        "required": [
+          "c",
+          "value"
+        ],
         "properties": {
-          "c": {"type": "object"},
-          "value": {"type": "object"}
+          "c": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          }
         }
       },
       "outputSchema": {
@@ -69,16 +136,28 @@
       "name": "legal_lifecycle_validate_request",
       "uri": "proc://wellmanifest-legal-lifecycle/validate/request/v1",
       "desc": "Validate a legal lifecycle request object fail-closed.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "standard/conformance.py:validate_request",
-      "tags": ["legal-lifecycle", "request"],
+      "tags": [
+        "legal-lifecycle",
+        "request"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["c", "value"],
+        "required": [
+          "c",
+          "value"
+        ],
         "properties": {
-          "c": {"type": "object"},
-          "value": {"type": "object"}
+          "c": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          }
         }
       },
       "outputSchema": {
@@ -90,16 +169,28 @@
       "name": "validate_obligation",
       "uri": "proc://wellmanifest-legal-lifecycle/validate/obligation/v1",
       "desc": "Validate a legal lifecycle obligation object fail-closed.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "standard/conformance.py:validate_obligation",
-      "tags": ["legal-lifecycle", "obligation"],
+      "tags": [
+        "legal-lifecycle",
+        "obligation"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["c", "value"],
+        "required": [
+          "c",
+          "value"
+        ],
         "properties": {
-          "c": {"type": "object"},
-          "value": {"type": "object"}
+          "c": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          }
         }
       },
       "outputSchema": {
@@ -111,16 +202,28 @@
       "name": "legal_lifecycle_validate_receipt",
       "uri": "proc://wellmanifest-legal-lifecycle/validate/receipt/v1",
       "desc": "Validate a legal lifecycle receipt object fail-closed.",
-      "effects": ["pure"],
+      "effects": [
+        "pure"
+      ],
       "runtimeRef": "standard/conformance.py:validate_receipt",
-      "tags": ["legal-lifecycle", "receipt"],
+      "tags": [
+        "legal-lifecycle",
+        "receipt"
+      ],
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["c", "value"],
+        "required": [
+          "c",
+          "value"
+        ],
         "properties": {
-          "c": {"type": "object"},
-          "value": {"type": "object"}
+          "c": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          }
         }
       },
       "outputSchema": {
